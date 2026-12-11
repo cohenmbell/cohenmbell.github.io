@@ -1,5 +1,6 @@
 ---
 title: Homework 1 -- One Sample Inference # Title of the document
+subtitle: Cohen Bell
 
 execute:               # Default settings for code blocks
   warning: false       # Do not print warnings
@@ -60,3 +61,21 @@ library(patchwork)
 # Question 1
 
 ## Part a
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+data_c = tibble(x=c(1.0000,1.0000,0.7500,1.0000,0.4167,0.8333,0.7500,0.8333,0.8333,1.0000))
+c.plot = ggplot(data_c)+geom_histogram(aes(x=x),breaks=seq(0,1.0,0.2))+
+          theme_bw()+
+          labs(x="Correct Choices",y="Number")
+data_pd = tibble(x=c(-0.0833,0.0000,-0.0833,-0.0833,0.5833,0.0833,-0.2500,0.1667,0.0000,-0.4167))
+pd.plot = ggplot(data_pd)+geom_histogram(aes(x=x),breaks=seq(-1.0,1.0,0.25))+
+          theme_bw()+
+          labs(x="Direct - Overhearing",y="Number")
+c.plot+pd.plot
+```
+
+Since both datasets are skewed, the Wilcoxon signed-rank test is not a good choice. Additionally, because the Central Limit Theorem does not hold for both datasets since $n<30$, both the one-sample $t$-test and the one-sample $z$-test are not good choices. For the first dataset, I would perform an exact binomial test since the data are proportion-based. For the second dataset, none of the tests we have covered are good choices, so I would perform a randomization test.
+
+## Part b

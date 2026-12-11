@@ -21,6 +21,17 @@ website:
       - section: "Data Analysis I"
         contents:
           - text: "Homework 1: One Sample Inference"
+            href:
+          - text: "Homework 2: k Sample Inference"
+            href:
+          - text: "Homework 3: Regression"
+            href:
+          - text: "Homework 4: Regression Consult"
+            href:
+          - text: "Homework 5: Regression"
+            href:
+          - text: "Final"
+            href: 
   page-footer:
     left: "© 2026 Colgate University Student Portfolio"
     right: "[GitHub Source](https://github.com/cohenmbell)"
