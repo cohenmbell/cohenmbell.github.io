@@ -149,5 +149,47 @@
     "title": "Homework 1 – One Sample Inference",
     "section": "1.2 Part b",
     "text": "1.2 Part b"
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#introduction-slide",
+    "href": "MATH354/Final/SlideDeck.html#introduction-slide",
+    "title": "Data Analysis Title",
+    "section": "Introduction Slide",
+    "text": "Introduction Slide\n\nThis is an introduction slide\n\n\n\n\n\\[\n\\newcommand{\\var}{\\text{var}}\n\\newcommand{\\sd}{\\text{sd}}\n\\newcommand{\\cov}{\\text{cov}}\n\\]"
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#citations",
+    "href": "MATH354/Final/SlideDeck.html#citations",
+    "title": "Data Analysis Title",
+    "section": "Citations",
+    "text": "Citations\n\nInline citations: We use Wickham et al. (2019) to do all of our data wrangling and graphical displays.\nParenthetical citations: We use the tidyverse package to do all of our data wrangling and graphical displays (Wickham et al. 2019)."
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#figures",
+    "href": "MATH354/Final/SlideDeck.html#figures",
+    "title": "Data Analysis Title",
+    "section": "Figures",
+    "text": "Figures\n\n\n\nFigure 1: This is a scatterplot of randomly generated data."
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#tables-and-figures",
+    "href": "MATH354/Final/SlideDeck.html#tables-and-figures",
+    "title": "Data Analysis Title",
+    "section": "Tables and Figures",
+    "text": "Tables and Figures\n\nLabeling: Give your code chunk a label starting with fig- or tbl- and add a caption using #| fig-cap: or #| tbl-cap:.\nReferencing: Type @fig-label or @tbl-label in your text (e.g., “As shown in Figure 1, there is a positive relationship…”). Never hardcode “Figure 1” or “Table 2”!\nAll tables should be formatted (use knitr::kable())"
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#callout-boxes",
+    "href": "MATH354/Final/SlideDeck.html#callout-boxes",
+    "title": "Data Analysis Title",
+    "section": "Callout Boxes",
+    "text": "Callout Boxes\n\nYou can highlight certain points using callout boxes:\n\n\n\n\nDefinition\n\n\nThis part is really important or noteworthy."
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#references-1",
+    "href": "MATH354/Final/SlideDeck.html#references-1",
+    "title": "Data Analysis Title",
+    "section": "References",
+    "text": "References\n\n\nWickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. “Welcome to the tidyverse.” Journal of Open Source Software 4 (43): 1686. https://doi.org/10.21105/joss.01686."
   }
 ]
