@@ -78,4 +78,92 @@ c.plot+pd.plot
 
 Since both datasets are skewed, the Wilcoxon signed-rank test is not a good choice. Additionally, because the Central Limit Theorem does not hold for both datasets since $n<30$, both the one-sample $t$-test and the one-sample $z$-test are not good choices. For the first dataset, I would perform an exact binomial test since the data are proportion-based. For the second dataset, none of the tests we have covered are good choices, so I would perform a randomization test.
 
+{{< pagebreak >}}
+
 ## Part b
+
+### Correct Choices Dataset
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+x = sum(data_c$x>0.5)
+binom.test(x=x,n=10,p=0.5)
+```
+
+The exact binomial test above uses a null hypothesis of $H_0: p = 0.5$ and an alternative hypothesis of $H_a: p \neq 0.5$ given that $x$ is the sum of the ten observations where each one greater than $50$% is counted as $1$ and each one less than or equal to $50$% is counted as $0$. The test shows that there is statistically significant support for the dogs being better than chance ($50$%) because $p=0.02148<\alpha=0.05$, meaning there is statistically significant support for dogs learning object labels by passively overhearing.
+
+### Paired Differences Dataset
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+mu_pd = mean(data_pd$x)
+x0 = data_pd$x
+mu_random = rep(NA,1000)
+set.seed(1000)
+for(i in 1:1000){
+  randomization = sample(x=c(-1,1),size=10,replace=TRUE)*x0
+  mu_random[i] = mean(randomization)
+}
+2*min(mean(mu_random<=mu_pd),mean(mu_random>=mu_pd))
+```
+
+The randomization test above shows that there is not statistically significant support for the mean of the paired differences being different from zero because $p = 0.996 > \alpha = 0.05$, meaning there is not statistically significant support for being directly addressed helping dogs learn object labels better than passively overhearing.
+
+# Question 2
+
+## Part a
+The binomial distribution requires independent trials for use, but the trials are not independent since each dog is tested two times. The binomial distribution also assumes a $50$% success probability for each trial. However, the dogs may differ in baseline ability (meaning some may have lower than and some may have higher than the $50$% assumption), and because the trials are not independent, the result from one trial may affect the success probability of a subsequent trial.
+
+## Part b
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+dbinom(x=10,size=10,p=0.25)
+```
+
+This result assumes that the assumptions for using the binomial distribution hold even though that is subject to criticism, as illustrated in Part a.
+
+{{< pagebreak >}}
+
+## Part c
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+n = 10
+p = 0.25
+mu = n*p
+sd = sqrt(n*p*(1-p))
+pnorm(10.5,mean=mu,sd=sd)-pnorm(9.5,mean=mu,sd=sd)
+```
+
+Since both the actual and approximated probabilities are so small, they are "close" in the sense that the distance between them is practically negligible.
+
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+dbinom(x=10,size=10,p=0.25)-(pnorm(10.5,mean=mu,sd=sd)-pnorm(9.5,mean=mu,sd=sd))
+```
+
+However, I would not call them close because the actual probability is over six times greater than the approximated probability.
+
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+dbinom(x=10,size=10,p=0.25)/(pnorm(10.5,mean=mu,sd=sd)-pnorm(9.5,mean=mu,sd=sd))
+```
+
+## Part d
+```{r}
+#| code-fold: FALSE
+#| fig.align: "center"
+#| size: "scriptsize"
+binom.test(x=10,n=10,p=0.25)
+```
+
+Yes, even though every trial was a success, the outcome was still the result of a random experiment and should be treated as such. The exact binomial test above shows that there is statistically significant support for the dogs receiving both novel toys on their first attempt being better than chance because $p=0.0000009537<\alpha=0.05$.

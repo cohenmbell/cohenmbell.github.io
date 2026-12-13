@@ -21,17 +21,17 @@ website:
       - section: "Data Analysis I"
         contents:
           - text: "Homework 1: One Sample Inference"
-            href:
+            href: MATH354\1-HW-OneSampleInference\HW1.qmd
           - text: "Homework 2: k Sample Inference"
-            href:
+            href: MATH354\2-HW-kSampleInference\HW2.qmd
           - text: "Homework 3: Regression"
-            href:
+            href: 
           - text: "Homework 4: Regression Consult"
             href:
           - text: "Homework 5: Regression"
-            href:
+            href: 
           - text: "Final"
-            href:
+            href: MATH354\Final\SlideDeck.qmd
   page-footer:
     left: "© 2026 Colgate University Student Portfolio"
     right: "[GitHub Source](https://github.com/cohenmbell)"
