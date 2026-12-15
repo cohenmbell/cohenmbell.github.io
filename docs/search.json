@@ -155,41 +155,569 @@
     "href": "MATH354/Final/SlideDeck.html#introduction-slide",
     "title": "Data Analysis Title",
     "section": "Introduction Slide",
-    "text": "Introduction Slide\n\nThis is an introduction slide\n\n\n\n\n\\[\n\\newcommand{\\var}{\\text{var}}\n\\newcommand{\\sd}{\\text{sd}}\n\\newcommand{\\cov}{\\text{cov}}\n\\]"
+    "text": "Introduction Slide\n\nThis is an introduction slide\n\n\n\n\n\\[\n\\newcommand{\\var}{\\text{var}}\n\\newcommand{\\sd}{\\text{sd}}\n\\newcommand{\\cov}{\\text{cov}}\n\\]",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
   },
   {
     "objectID": "MATH354/Final/SlideDeck.html#citations",
     "href": "MATH354/Final/SlideDeck.html#citations",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Citations",
+    "text": "Citations\n\nInline citations: We use Wickham et al. (2019) to do all of our data wrangling and graphical displays.\nParenthetical citations: We use the tidyverse package to do all of our data wrangling and graphical displays (Wickham et al. 2019).",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#figures",
+    "href": "MATH354/Final/SlideDeck.html#figures",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Figures",
+    "text": "Figures\n\n\n\nFigure 1: This is a scatterplot of randomly generated data.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#tables-and-figures",
+    "href": "MATH354/Final/SlideDeck.html#tables-and-figures",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Tables and Figures",
+    "text": "Tables and Figures\n\nLabeling: Give your code chunk a label starting with fig- or tbl- and add a caption using #| fig-cap: or #| tbl-cap:.\nReferencing: Type @fig-label or @tbl-label in your text (e.g., “As shown in ?@fig-scatter, there is a positive relationship…”). Never hardcode “Figure 1” or “Table 2”!\nAll tables should be formatted (use knitr::kable())",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#callout-boxes",
+    "href": "MATH354/Final/SlideDeck.html#callout-boxes",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Callout Boxes",
+    "text": "Callout Boxes\n\nYou can highlight certain points using callout boxes:\n\n\n\n\nDefinition\n\n\nThis part is really important or noteworthy.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#references-1",
+    "href": "MATH354/Final/SlideDeck.html#references-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "References",
+    "text": "References",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#researchers-aims",
+    "href": "MATH354/Final/SlideDeck.html#researchers-aims",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Researchers’ Aims",
+    "text": "Researchers’ Aims\n\nTo evaluate the presence of race-wealth stereotypes in low-wealth and high-wealth houses.\nTo determine whether those stereotypes are lessened with the addition of a middle-wealth house condition.\n\n\n\\[\n\\newcommand{\\var}{\\text{var}}\n\\newcommand{\\sd}{\\text{sd}}\n\\newcommand{\\cov}{\\text{cov}}\n\\]",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-1",
+    "href": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Exploratory Data Analysis",
+    "text": "Exploratory Data Analysis\n\n\n\n\n\nTable 1: Relative frequency table for 2-House.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCondition\nTarget Race\nPoor\nMiddle\nRich\nRich − Poor Gap\n\n\n\n\n2-House (\\(n = 45\\) kids)\nWhite\n32.2% (87)\n—\n67.8% (183)\n+35.6%\n\n\n\nAsian\n45.9% (124)\n—\n54.1% (146)\n+8.1%\n\n\n\nLatinX\n46.7% (126)\n—\n53.3% (144)\n+6.7%\n\n\n\nBlack\n63.3% (171)\n—\n36.7% (99)\n−26.7%",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-summarizing-data",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-summarizing-data",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Summarizing Data",
+    "text": "Explaining Revisions: Summarizing Data\n\nHHIncome is irrelevant to answering the researchers’ questions, and was replaced with Condition since that is the main thing being tested.\nAll three variables are categorical. “Correlation” does not apply.\nGrouped bar charts and relative frequency tables are more precise and visually clearer than pie charts.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#researchers-aims-1",
+    "href": "MATH354/Final/SlideDeck.html#researchers-aims-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Researchers’ Aims",
+    "text": "Researchers’ Aims\n\nTo evaluate the presence of race-wealth stereotypes in low-wealth and high-wealth houses.\nTo determine whether those stereotypes are lessened with the addition of a middle-wealth house condition.\n\n\n\\[\n\\newcommand{\\var}{\\text{var}}\n\\newcommand{\\sd}{\\text{sd}}\n\\newcommand{\\cov}{\\text{cov}}\n\\]",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck1111.html#introduction-slide",
+    "href": "MATH354/Final/SlideDeck1111.html#introduction-slide",
+    "title": "Data Analysis Title",
+    "section": "Introduction Slide",
+    "text": "Introduction Slide\n\nThis is an introduction slide\n\n\n\n\n\\[\n\\newcommand{\\var}{\\text{var}}\n\\newcommand{\\sd}{\\text{sd}}\n\\newcommand{\\cov}{\\text{cov}}\n\\]"
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck1111.html#citations",
+    "href": "MATH354/Final/SlideDeck1111.html#citations",
     "title": "Data Analysis Title",
     "section": "Citations",
     "text": "Citations\n\nInline citations: We use Wickham et al. (2019) to do all of our data wrangling and graphical displays.\nParenthetical citations: We use the tidyverse package to do all of our data wrangling and graphical displays (Wickham et al. 2019)."
   },
   {
-    "objectID": "MATH354/Final/SlideDeck.html#figures",
-    "href": "MATH354/Final/SlideDeck.html#figures",
+    "objectID": "MATH354/Final/SlideDeck1111.html#figures",
+    "href": "MATH354/Final/SlideDeck1111.html#figures",
     "title": "Data Analysis Title",
     "section": "Figures",
     "text": "Figures\n\n\n\nFigure 1: This is a scatterplot of randomly generated data."
   },
   {
-    "objectID": "MATH354/Final/SlideDeck.html#tables-and-figures",
-    "href": "MATH354/Final/SlideDeck.html#tables-and-figures",
+    "objectID": "MATH354/Final/SlideDeck1111.html#tables-and-figures",
+    "href": "MATH354/Final/SlideDeck1111.html#tables-and-figures",
     "title": "Data Analysis Title",
     "section": "Tables and Figures",
     "text": "Tables and Figures\n\nLabeling: Give your code chunk a label starting with fig- or tbl- and add a caption using #| fig-cap: or #| tbl-cap:.\nReferencing: Type @fig-label or @tbl-label in your text (e.g., “As shown in Figure 1, there is a positive relationship…”). Never hardcode “Figure 1” or “Table 2”!\nAll tables should be formatted (use knitr::kable())"
   },
   {
-    "objectID": "MATH354/Final/SlideDeck.html#callout-boxes",
-    "href": "MATH354/Final/SlideDeck.html#callout-boxes",
+    "objectID": "MATH354/Final/SlideDeck1111.html#callout-boxes",
+    "href": "MATH354/Final/SlideDeck1111.html#callout-boxes",
     "title": "Data Analysis Title",
     "section": "Callout Boxes",
     "text": "Callout Boxes\n\nYou can highlight certain points using callout boxes:\n\n\n\n\nDefinition\n\n\nThis part is really important or noteworthy."
   },
   {
-    "objectID": "MATH354/Final/SlideDeck.html#references-1",
-    "href": "MATH354/Final/SlideDeck.html#references-1",
+    "objectID": "MATH354/Final/SlideDeck1111.html#references-1",
+    "href": "MATH354/Final/SlideDeck1111.html#references-1",
     "title": "Data Analysis Title",
     "section": "References",
     "text": "References\n\n\nWickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. “Welcome to the tidyverse.” Journal of Open Source Software 4 (43): 1686. https://doi.org/10.21105/joss.01686."
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-assess-random-assignment-a",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-assess-random-assignment-a",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Assess Random Assignment (a)",
+    "text": "Explaining Revisions: Assess Random Assignment (a)\n\nMy answer was useless.\nI chose to do a t-test because every group had a high enough sample size for Central Limit Theorem and the skewness of them all was enough for me to rule out Wilcoxon.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-assess-random-assignment-b",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-assess-random-assignment-b",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Assess Random Assignment (b)",
+    "text": "Explaining Revisions: Assess Random Assignment (b)\n\nMy answer was useless.\nI chose to do Fisher’s Exact Test because of some low expected counts.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-2",
+    "href": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-2",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Exploratory Data Analysis",
+    "text": "Exploratory Data Analysis\n\n\n\n\n\nTable 2: Relative frequency table for 3-House.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCondition\nTarget Race\nPoor\nMiddle\nRich\nRich − Poor Gap\n\n\n\n\n3-House (\\(n = 40\\) kids)\nWhite\n27.5% (66)\n33.8% (81)\n38.8% (93)\n+11.2%\n\n\n\nAsian\n31.2% (75)\n35.4% (85)\n33.3% (80)\n+2.1%\n\n\n\nLatinX\n33.3% (80)\n33.8% (81)\n32.9% (79)\n−0.4%\n\n\n\nBlack\n33.8% (81)\n33.3% (80)\n32.9% (79)\n−0.8%",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-3",
+    "href": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-3",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Exploratory Data Analysis",
+    "text": "Exploratory Data Analysis\n\n\n\nFigure 1: Grouped bar charts.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-4",
+    "href": "MATH354/Final/SlideDeck.html#exploratory-data-analysis-4",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Exploratory Data Analysis",
+    "text": "Exploratory Data Analysis\n\nBased on the results of our exploratory data analysis, we have reason to believe that race-wealth stereotypes do exist in the 2-House model, but are lessened in the 3-House model.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assessing-random-assignment",
+    "href": "MATH354/Final/SlideDeck.html#assessing-random-assignment",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assessing Random Assignment",
+    "text": "Assessing Random Assignment",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assessing-random-assignment-age",
+    "href": "MATH354/Final/SlideDeck.html#assessing-random-assignment-age",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assessing Random Assignment: Age",
+    "text": "Assessing Random Assignment: Age\n\n\n\n\nTable 3",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assessing-random-assignment-income",
+    "href": "MATH354/Final/SlideDeck.html#assessing-random-assignment-income",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assessing Random Assignment: Income",
+    "text": "Assessing Random Assignment: Income",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assessing-random-assignment-race",
+    "href": "MATH354/Final/SlideDeck.html#assessing-random-assignment-race",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assessing Random Assignment: Race",
+    "text": "Assessing Random Assignment: Race",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assess-random-assignment-age",
+    "href": "MATH354/Final/SlideDeck.html#assess-random-assignment-age",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assess Random Assignment: Age",
+    "text": "Assess Random Assignment: Age\n\n\n\n\n\nTable 3: Exploratory Data Analysis for Age.\n\n\n\n\n\n\nStatistic\n3-House\n2-House\n\n\n\n\nn\n40.00\n44.00\n\n\nMissing\n0.00\n1.00\n\n\nMean\n6.74\n6.03\n\n\nMedian\n6.05\n5.89\n\n\nSD\n2.33\n1.75\n\n\nIQR\n2.25\n1.66\n\n\nSkewness\n1.39\n0.90\n\n\nExcess Kurtosis\n1.69\n3.69\n\n\n\n\n\n\n\n\n\n\nSkewed, approximately normal (CLT holds) distributions.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assess-random-assignment-income",
+    "href": "MATH354/Final/SlideDeck.html#assess-random-assignment-income",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assess Random Assignment: Income",
+    "text": "Assess Random Assignment: Income\n\n\n\n\n\nTable 4: Exploratory Data Analysis for Income.\n\n\n\n\n\n\nStatistic\n3-House\n2-House\n\n\n\n\nn\n34.00\n38.00\n\n\nMissing\n6.00\n7.00\n\n\nMean\n52428.21\n48183.53\n\n\nMedian\n49821.00\n46659.00\n\n\nSD\n27673.61\n19951.18\n\n\nIQR\n38372.75\n28063.00\n\n\nSkewness\n0.63\n0.60\n\n\nExcess Kurtosis\n-0.41\n0.42",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assess-random-assignment-race",
+    "href": "MATH354/Final/SlideDeck.html#assess-random-assignment-race",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assess Random Assignment: Race",
+    "text": "Assess Random Assignment: Race",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#age",
+    "href": "MATH354/Final/SlideDeck.html#age",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Age",
+    "text": "Age\n\n\n\n\n\nTable 3: Exploratory Data Analysis for Age.\n\n\n\n\n\n\nStatistic\n3-House\n2-House\n\n\n\n\nn\n40.00\n44.00\n\n\nMissing\n0.00\n1.00\n\n\nMean\n6.74\n6.03\n\n\nMedian\n6.05\n5.89\n\n\nSD\n2.33\n1.75\n\n\nIQR\n2.25\n1.66\n\n\nSkewness\n1.39\n0.90\n\n\nExcess Kurtosis\n1.69\n3.69\n\n\n\n\n\n\n\n\n\n\nSkewed, approximately normal (CLT holds) distributions.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#income",
+    "href": "MATH354/Final/SlideDeck.html#income",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Income",
+    "text": "Income\n\n\n\n\n\nTable 4: Exploratory Data Analysis for Income.\n\n\n\n\n\n\nStatistic\n3-House\n2-House\n\n\n\n\nn\n34.00\n38.00\n\n\nMissing\n6.00\n7.00\n\n\nMean\n52428.21\n48183.53\n\n\nMedian\n49821.00\n46659.00\n\n\nSD\n27673.61\n19951.18\n\n\nIQR\n38372.75\n28063.00\n\n\nSkewness\n0.63\n0.60\n\n\nExcess Kurtosis\n-0.41\n0.42\n\n\n\n\n\n\n\n\n\n\nSkewed*, approximately normal (CLT holds distributions)",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#race",
+    "href": "MATH354/Final/SlideDeck.html#race",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Race",
+    "text": "Race",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#age-eda",
+    "href": "MATH354/Final/SlideDeck.html#age-eda",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Age: EDA",
+    "text": "Age: EDA\n\n\n\n\n\nTable 3: Exploratory Data Analysis for Age.\n\n\n\n\n\n\nStatistic\n3-House\n2-House\n\n\n\n\nn\n40.00\n44.00\n\n\nMissing\n0.00\n1.00\n\n\nMean\n6.74\n6.03\n\n\nMedian\n6.05\n5.89\n\n\nSD\n2.33\n1.75\n\n\nIQR\n2.25\n1.66\n\n\nSkewness\n1.39\n0.90\n\n\nExcess Kurtosis\n1.69\n3.69\n\n\n\n\n\n\n\n\n\n\nSkewed, approximately normal (CLT holds) distributions.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#age-t-test",
+    "href": "MATH354/Final/SlideDeck.html#age-t-test",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Age: t-Test",
+    "text": "Age: t-Test\n\n\\(H_0: \\mu_{3House, Age}=\\mu_{2House,Age}\\).\n\\(H_a: \\mu_{3House, Age} \\neq \\mu_{2House,Age}\\).",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#income-eda",
+    "href": "MATH354/Final/SlideDeck.html#income-eda",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Income: EDA",
+    "text": "Income: EDA\n\n\n\n\n\nTable 5: Exploratory Data Analysis for Income.\n\n\n\n\n\n\nStatistic\n3-House\n2-House\n\n\n\n\nn\n34.00\n38.00\n\n\nMissing\n6.00\n7.00\n\n\nMean\n52428.21\n48183.53\n\n\nMedian\n49821.00\n46659.00\n\n\nSD\n27673.61\n19951.18\n\n\nIQR\n38372.75\n28063.00\n\n\nSkewness\n0.63\n0.60\n\n\nExcess Kurtosis\n-0.41\n0.42\n\n\n\n\n\n\n\n\n\n\nSkewed*, approximately normal (CLT holds) distributions.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#race-eda",
+    "href": "MATH354/Final/SlideDeck.html#race-eda",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Race: EDA",
+    "text": "Race: EDA\n\n\n\n\n\nTable 7: Exploratory Data Analysis for Race.\n\n\n\n\n\n\n\nAsian\nBlack\nMultiple\nOther\nWhite\nSum\n\n\n\n\n3-House\n0\n13\n5\n1\n16\n35\n\n\n2-House\n1\n13\n8\n0\n21\n43\n\n\nSum\n1\n26\n13\n1\n37\n78",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#age-t-test-1",
+    "href": "MATH354/Final/SlideDeck.html#age-t-test-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Age: t-Test",
+    "text": "Age: t-Test\n\n\n\n\nTable 4: t-Test for Age.\n\n\n\n\n    Welch Two Sample t-test\n\ndata:  Age by Condition\nt = 1.5655, df = 71.884, p-value = 0.1218\nalternative hypothesis: true difference in means between group 3-House and group 2-House is not equal to 0\n95 percent confidence interval:\n -0.1939465  1.6128556\nsample estimates:\nmean in group 3-House mean in group 2-House \n             6.736500              6.027045 \n\n\n[1] -0.1939465  1.6128556\nattr(,\"conf.level\")\n[1] 0.95\n\n\n\n\n\n\nSince, \\(p=0.1218&gt;0.05\\), we do not have enough evidence to reject the null hypothesis.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#income-t-test",
+    "href": "MATH354/Final/SlideDeck.html#income-t-test",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Income: t-Test",
+    "text": "Income: t-Test\n\n\\(H_0: \\mu_{3House, Income}=\\mu_{2House,Income}\\).\n\\(H_a: \\mu_{3House, Income} \\neq \\mu_{2House,Income}\\).",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#income-t-test-1",
+    "href": "MATH354/Final/SlideDeck.html#income-t-test-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Income: t-Test",
+    "text": "Income: t-Test\n\n\n\n\nTable 6: t-Test for Income.\n\n\n\n\n    Welch Two Sample t-test\n\ndata:  HHIncome by Condition\nt = 0.73891, df = 59.377, p-value = 0.4629\nalternative hypothesis: true difference in means between group 3-House and group 2-House is not equal to 0\n95 percent confidence interval:\n -7248.526 15737.886\nsample estimates:\nmean in group 3-House mean in group 2-House \n             52428.21              48183.53 \n\n\n[1] -7248.526 15737.886\nattr(,\"conf.level\")\n[1] 0.95\n\n\n\n\n\n\nSince, \\(p=0.4629&gt;0.05\\), we do not have enough evidence to reject the null hypothesis.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#race-eda-1",
+    "href": "MATH354/Final/SlideDeck.html#race-eda-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Race: EDA",
+    "text": "Race: EDA\n\n\n\n\n\nTable 8: Expected Counts for Race.\n\n\n\n\n\n\n\nAsian\nBlack\nMultiple\nOther\nWhite\n\n\n\n\n3-House\n0.45\n11.67\n5.83\n0.45\n16.6\n\n\n2-House\n0.55\n14.33\n7.17\n0.55\n20.4\n\n\n\n\n\n\n\n\n\n\nSome of the expected counts are much less than \\(5\\).",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#race-fishers-test",
+    "href": "MATH354/Final/SlideDeck.html#race-fishers-test",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Race: Fisher’s Test",
+    "text": "Race: Fisher’s Test\n\n\\(H_0:\\) Population proportions across all SubRace categories are the same independent of housing condition.\n\\(H_a:\\) At least one population proportion across all SubRace categories is different independent of housing condition.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#race-fishers-test-1",
+    "href": "MATH354/Final/SlideDeck.html#race-fishers-test-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Race: Fisher’s Test",
+    "text": "Race: Fisher’s Test\n\n\n\n\nTable 9: Fisher’s Test for Race.\n\n\n\n\n    Fisher's Exact Test for Count Data\n\ndata:  tab\np-value = 0.815\nalternative hypothesis: two.sided\n\n\n\n\n\n\nSince, \\(p=0.815&gt;0.05\\), we do not have enough evidence to reject the null hypothesis.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#assessing-random-assignment-1",
+    "href": "MATH354/Final/SlideDeck.html#assessing-random-assignment-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Assessing Random Assignment",
+    "text": "Assessing Random Assignment\n\nWe did not reject the null hypothesis for Age, Income or Race, meaning all three are roughly the same across housing conditions.\nThis is exactly what you would expect from a random assignment.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-a",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-a",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Regression Analysis (a)",
+    "text": "Explaining Revisions: Regression Analysis (a)\n\nThe main issue with modeling the initial response is the structural difference between the 2-House condition and the 3-House condition. Implementing the 3-House condition would mean there would be zeroes all along the “middle” for the 2-House condiiton, which would mess with the model.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-b",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-b",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Regression Analysis (b)",
+    "text": "Explaining Revisions: Regression Analysis (b)\n\nI was right to use a mixed-effects model (though I only needed the random intercept).\nMy justification for why was not very good. See Slide 22 for a revised justification.\nSee Slide 23 for revised equation.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-c",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-c",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Regression Analysis (c)",
+    "text": "Explaining Revisions: Regression Analysis (c)\n\nThe structural error explained in the revision of (a).",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-d",
+    "href": "MATH354/Final/SlideDeck.html#explaining-revisions-regression-analysis-d",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Explaining Revisions: Regression Analysis (d)",
+    "text": "Explaining Revisions: Regression Analysis (d)\n\nThe potential problems are multicollinearity, non-constant variance, and the lack of data in certain spots.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#why-random-effects",
+    "href": "MATH354/Final/SlideDeck.html#why-random-effects",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Why Random Effects?",
+    "text": "Why Random Effects?\n\nThe random effects model does not assume independence. Here, multiple trials are completed for each child so an independence assumption would not hold.\nThe mixed effects model has random slopes that do not make sense in context; only the child themselves should differ, while Condition, Race, Age, etc. should remain fixed.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression-why-random-effects",
+    "href": "MATH354/Final/SlideDeck.html#regression-why-random-effects",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression: Why Random Effects?",
+    "text": "Regression: Why Random Effects?\n\nThe random effects model does not assume independence. Here, multiple trials are completed for each child so an independence assumption would not hold.\nThe mixed effects model has random slopes that do not make sense in context; only the child themselves should differ, while Condition, Race, Age, etc. should remain fixed.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression-equation",
+    "href": "MATH354/Final/SlideDeck.html#regression-equation",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression: Equation",
+    "text": "Regression: Equation\n\nIntercept with a coefficient and a random component.\nCondition, TargetRace and Placement multiplied together to highlight how they affect each other.\nLocation and Age added on for control.\nGaussian error term.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression",
+    "href": "MATH354/Final/SlideDeck.html#regression",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression",
+    "text": "Regression\n\n\n\nFigure 2: Residual Plot",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression-potential-problems",
+    "href": "MATH354/Final/SlideDeck.html#regression-potential-problems",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression: Potential Problems",
+    "text": "Regression: Potential Problems\n\nMulticollineraity\nNon-constant variance.",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression-1",
+    "href": "MATH354/Final/SlideDeck.html#regression-1",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression",
+    "text": "Regression\n\n\n\nFigure 3: QQ Plot",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression-2",
+    "href": "MATH354/Final/SlideDeck.html#regression-2",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression",
+    "text": "Regression\n\n\n\nFigure 4: QQ Plot",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
+  },
+  {
+    "objectID": "MATH354/Final/SlideDeck.html#regression-3",
+    "href": "MATH354/Final/SlideDeck.html#regression-3",
+    "title": "Race-Wealth Stereotypes",
+    "section": "Regression",
+    "text": "Regression\n\n\n\nType III Analysis of Variance Table with Satterthwaite's method\n                                Sum Sq Mean Sq NumDF DenDF F value    Pr(&gt;F)\nCondition                      2.32654 2.32654     1   482 38.9494 9.538e-10\nTargetRace                     0.01551 0.00517     3   482  0.0866    0.9674\nPlacement                      0.08574 0.08574     1   482  1.4354    0.2315\nIngroup                        0.00000 0.00000     1   482  0.0000    0.9974\nLocation                       0.01729 0.01729     1   482  0.2895    0.5908\nAge                            0.05919 0.05919     1   482  0.9909    0.3200\nCondition:TargetRace           0.01551 0.00517     3   482  0.0866    0.9674\nCondition:Placement            0.00055 0.00055     1   482  0.0092    0.9237\nTargetRace:Placement           2.19037 0.73012     3   482 12.2232 1.013e-07\nCondition:Ingroup              0.00000 0.00000     1   482  0.0000    0.9974\nPlacement:Ingroup              0.01715 0.01715     1   482  0.2871    0.5924\nCondition:TargetRace:Placement 1.32981 0.44327     3   482  7.4209 7.226e-05\nCondition:Placement:Ingroup    0.00356 0.00356     1   482  0.0596    0.8072\n                                  \nCondition                      ***\nTargetRace                        \nPlacement                         \nIngroup                           \nLocation                          \nAge                               \nCondition:TargetRace              \nCondition:Placement               \nTargetRace:Placement           ***\nCondition:Ingroup                 \nPlacement:Ingroup                 \nCondition:TargetRace:Placement ***\nCondition:Placement:Ingroup       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncontrast\nCondition\nIngroup\nestimate\nSE\ndf\nt.ratio\np.value\n\n\n\n\nPoor - Rich\n3-House\nOutgroup\n-0.054\n0.039\n423\n-1.366\n0.173\n\n\nPoor - Rich\n2-House\nOutgroup\n-0.044\n0.036\n423\n-1.202\n0.230\n\n\nPoor - Rich\n3-House\nIngroup\n-0.005\n0.076\n423\n-0.070\n0.944\n\n\nPoor - Rich\n2-House\nIngroup\n-0.026\n0.070\n423\n-0.366\n0.714\n\n\n\n\n\nType III Analysis of Variance Table with Satterthwaite's method\n                                       Sum Sq Mean Sq NumDF DenDF F value\nCondition                              3.2063  3.2063     1   462 52.6860\nTargetRace                             0.0145  0.0048     3   462  0.0792\nPlacement                              0.2604  0.2604     1   462  4.2784\nSubRace                                0.0057  0.0057     1   462  0.0941\nLocation                               0.0014  0.0014     1   462  0.0229\nAge                                    0.0416  0.0416     1   462  0.6829\nCondition:TargetRace                   0.0145  0.0048     3   462  0.0792\nCondition:Placement                    0.0001  0.0001     1   462  0.0012\nTargetRace:Placement                   2.4251  0.8084     3   462 13.2828\nCondition:SubRace                      0.0378  0.0378     1   462  0.6207\nTargetRace:SubRace                     0.0041  0.0014     3   462  0.0224\nPlacement:SubRace                      0.1086  0.1086     1   462  1.7839\nCondition:TargetRace:Placement         1.4664  0.4888     3   462  8.0317\nCondition:TargetRace:SubRace           0.0041  0.0014     3   462  0.0224\nCondition:Placement:SubRace            0.0915  0.0915     1   462  1.5037\nTargetRace:Placement:SubRace           0.0814  0.0271     3   462  0.4458\nCondition:TargetRace:Placement:SubRace 0.0052  0.0017     3   462  0.0284\n                                          Pr(&gt;F)    \nCondition                              1.669e-12 ***\nTargetRace                               0.97125    \nPlacement                                0.03916 *  \nSubRace                                  0.75918    \nLocation                                 0.87970    \nAge                                      0.40902    \nCondition:TargetRace                     0.97125    \nCondition:Placement                      0.97283    \nTargetRace:Placement                   2.485e-08 ***\nCondition:SubRace                        0.43120    \nTargetRace:SubRace                       0.99544    \nPlacement:SubRace                        0.18233    \nCondition:TargetRace:Placement         3.156e-05 ***\nCondition:TargetRace:SubRace             0.99544    \nCondition:Placement:SubRace              0.22073    \nTargetRace:Placement:SubRace             0.72036    \nCondition:TargetRace:Placement:SubRace   0.99353    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncontrast\nCondition\nTargetRace\nSubRace\nestimate\nSE\ndf\nt.ratio\np.value\n\n\n\n\nPoor - Rich\n3-House\nWhite\nWhite\n0.000\n0.087\n406\n0.000\n1.000\n\n\nPoor - Rich\n2-House\nWhite\nWhite\n-0.397\n0.076\n406\n-5.212\n0.000\n\n\nPoor - Rich\n3-House\nBlack\nWhite\n0.031\n0.087\n406\n0.358\n0.720\n\n\nPoor - Rich\n2-House\nBlack\nWhite\n0.270\n0.076\n406\n3.544\n0.000\n\n\nPoor - Rich\n3-House\nLatinX\nWhite\n0.021\n0.087\n406\n0.239\n0.811\n\n\nPoor - Rich\n2-House\nLatinX\nWhite\n0.000\n0.076\n406\n0.000\n1.000\n\n\nPoor - Rich\n3-House\nAsian\nWhite\n-0.010\n0.087\n406\n-0.119\n0.905\n\n\nPoor - Rich\n2-House\nAsian\nWhite\n-0.048\n0.076\n406\n-0.625\n0.532\n\n\nPoor - Rich\n3-House\nWhite\nBlack\n-0.218\n0.097\n406\n-2.252\n0.025\n\n\nPoor - Rich\n2-House\nWhite\nBlack\n-0.472\n0.101\n406\n-4.689\n0.000\n\n\nPoor - Rich\n3-House\nBlack\nBlack\n-0.090\n0.097\n406\n-0.927\n0.354\n\n\nPoor - Rich\n2-House\nBlack\nBlack\n0.278\n0.101\n406\n2.758\n0.006\n\n\nPoor - Rich\n3-House\nLatinX\nBlack\n-0.026\n0.097\n406\n-0.265\n0.791\n\n\nPoor - Rich\n2-House\nLatinX\nBlack\n0.028\n0.101\n406\n0.276\n0.783\n\n\nPoor - Rich\n3-House\nAsian\nBlack\n-0.090\n0.097\n406\n-0.927\n0.354\n\n\nPoor - Rich\n2-House\nAsian\nBlack\n-0.028\n0.101\n406\n-0.276\n0.783",
+    "crumbs": [
+      "Data Analysis I",
+      "Final"
+    ]
   }
 ]

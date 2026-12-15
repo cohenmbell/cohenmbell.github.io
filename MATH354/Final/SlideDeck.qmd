@@ -1,6 +1,6 @@
 ---
-title: "Data Analysis Title"
-subtitle: "Subtitle"
+title: "Race-Wealth Stereotypes"
+subtitle: "An Analysis"
 author: "Cohen Bell"
 date: "December 15, 2026"
 institute: "Colgate University"
@@ -46,20 +46,32 @@ execute:
   warning: false
   message: false
 ---
-  
-# Introduction
 
-## Introduction Slide
-* This is an introduction slide
+# Background
 
-<!-- Some R code here to start up (needs to be on a slide...) -->
+<!-- Slide 3 -->
+## Researchers' Aims
+* To evaluate the presence of race-wealth stereotypes in low-wealth and high-wealth houses.
+* To determine whether those stereotypes are lessened with the addition of a middle-wealth house condition.
+
 ```{r}
 #| label: load-packages
 #| echo: false
 library(tidyverse)
+library(snakecase)
+library(knitr)
+library(e1071)
+library(lme4)
+library(lmerTest)
+library(HLMdiag)
+library(DHARMa)
+library(car)
+library(performance)
+library(pbkrtest)
+library(effectsize)
 ```
 
-<!-- Custome LaTeX codes -->
+
 ::: {.hidden}
 $$
 \newcommand{\var}{\text{var}}
@@ -68,7 +80,7 @@ $$
 $$
 :::
 
-<!-- Some more R code here to make any printed R code scriptsize -->
+
 ```{r}
 #| echo: false
 default_chunk_hook  <- knitr::knit_hooks$get("chunk")
@@ -91,43 +103,406 @@ knitr::knit_hooks$set(chunk = function(x, options) {
 
 ```
 
-# Syntax Reminders
+<!-- Slide 4 -->
+# Exploratory Data Analysis
 
-## Citations
-
-* **Inline citations:** We use @tidyverse to do all of our data wrangling and graphical displays.
-* **Parenthetical citations:** We use the `tidyverse` package to do all of our data wrangling and graphical displays [@tidyverse].
-
-## Figures
+<!-- Slide 5 -->
+## Exploratory Data Analysis
 ```{r}
-#| label: fig-scatter
-#| fig-cap: "This is a scatterplot of randomly generated data."
+#| label: tbl-2house
+#| tbl-cap: "Relative frequency table for 2-House."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+dat <- read_csv("Lei26.csv")
+dat<- dat |>
+  dplyr::select(resp, SID, Condition, Age, HHIncome, Race, Gender, Location, t_race) |>
+  rename(Placement = resp,
+         ID = SID,
+         SubRace = Race,
+         SubGender = Gender,
+         TargetRace = t_race) |>
+  mutate(Condition = if_else(Condition=="1", "3-House", "2-House"),
+         Placement = snakecase::to_title_case(Placement),
+         SubGender = case_when(SubGender==1 ~ "Girl", 
+                               SubGender==0 ~ "Boy",
+                               TRUE ~ "Not Reported"),
+         SubRace = case_when(SubRace=="1" ~ "Black",
+                          SubRace=="2" ~ "White", 
+                          SubRace=="3" ~ "Asian", 
+                          SubRace=="4" ~ "LatinX",
+                          SubRace=="5" ~ "Other",
+                          SubRace==""  ~ "Not Reported",
+                          grepl(x=SubRace, pattern = ",") ~ "Multiple",
+                          TRUE         ~ NA),
+          HHIncome = as.numeric(stringr::str_replace(HHIncome, pattern = ",", ""))) |>
+  mutate(Condition = factor(Condition,levels=c("3-House","2-House")),
+         Placement = factor(Placement, levels = c("Poor","Middle","Rich")),
+         TargetRace = factor(TargetRace, levels=c("White","Black","LatinX","Asian")))
+
+make_placement_table <- function(data, cond_name) {
+  sub_dat <- data |> filter(Condition == cond_name)
+  n_kids  <- n_distinct(sub_dat$ID)
+  summary_df <- sub_dat |>
+    count(TargetRace, Placement, .drop = FALSE) |>
+    group_by(TargetRace) |>
+    mutate(
+      pct    = 100 * n / sum(n),
+      is_max = (n > 0) & (pct == max(pct)),
+      cell   = case_when(
+        n == 0 ~ "—",
+        is_max ~ sprintf("**%.1f%%** (%d)", pct, n),
+        TRUE   ~ sprintf("%.1f%% (%d)", pct, n)
+      )
+    ) |>
+    ungroup()
+  gap_df <- summary_df |>
+    dplyr::select(TargetRace, Placement, pct) |>
+    pivot_wider(names_from = Placement, values_from = pct) |>
+    mutate(
+      gap_val = Rich - Poor,
+      Gap = if_else(
+        gap_val < 0,
+        sprintf("−%.1f%%", abs(gap_val)),
+        sprintf("+%.1f%%", gap_val)
+      )
+    ) |>
+    dplyr::select(TargetRace, Gap)
+  tbl_df <- summary_df |>
+    dplyr::select(TargetRace, Placement, cell) |>
+    pivot_wider(names_from = Placement, values_from = cell) |>
+    left_join(gap_df, by = "TargetRace") |>
+    mutate(
+      TargetRace = factor(TargetRace, levels = c("White", "Asian", "LatinX", "Black"))
+    ) |>
+    arrange(TargetRace) |>
+    mutate(
+      Condition  = if_else(row_number() == 1, sprintf("**%s** ($n = %d$ kids)", cond_name, n_kids), ""),
+      TargetRace = sprintf("**%s**", TargetRace)
+    ) |>
+    dplyr::select(Condition, TargetRace, Poor, Middle, Rich, Gap)
+  tbl_df |>
+    kable(
+      format    = "markdown",
+      col.names = c("Condition", "Target Race", "Poor", "Middle", "Rich", "Rich − Poor Gap"),
+      align     = c("l", "l", "l", "l", "l", "l")
+    )
+}
+make_placement_table(dat, "2-House")
+```
+
+<!-- Slide 6 -->
+## Exploratory Data Analysis
+```{r}
+#| label: tbl-3house
+#| tbl-cap: "Relative frequency table for 3-House."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+make_placement_table(dat, "3-House")
+```
+
+<!-- Slide 7 -->
+## Exploratory Data Analysis
+```{r}
+#| label: fig-barchart
+#| fig-cap: "Grouped bar charts."
 #| fig-width: 8
 #| fig-height: 4
 #| fig-align: center
-set.seed(7272)
-dat <- tibble(x = rnorm(100)) |>
-  mutate(y = 3 + 2*x + rnorm(100))
-
-ggplot(data=dat) + 
-  geom_point(aes(x=x, y=y)) +
-  theme_bw()
+ggplot(dat, aes(x = TargetRace, fill = Placement)) +
+  geom_bar(position = "fill") +
+  facet_wrap(~ Condition) +
+  labs(y = "Proportion of Placements", x = "Target Race") +
+  theme_minimal()
 ```
 
-## Tables and Figures
+<!-- Slide 8 -->
+## Exploratory Data Analysis
+* Based on the results of our exploratory data analysis, we have reason to believe that race-wealth stereotypes do exist in the 2-House model, but are lessened in the 3-House model.
 
-* **Labeling:** Give your code chunk a label starting with `fig-` or `tbl-` and add a caption using `#| fig-cap:` or `#| tbl-cap:`.
-* **Referencing:** Type `@fig-label` or `@tbl-label` in your text (e.g., "As shown in @fig-scatter, there is a positive relationship..."). Never hardcode "Figure 1" or "Table 2"!
-* All tables should be formatted (use `knitr::kable()`)
+<!-- Slide 9 -->
+# Assessing Random Assignment
 
-## Callout Boxes
-* You can highlight certain points using callout boxes:
+<!-- Slide 10 -->
+## Age: EDA
+```{r}
+#| label: tbl-age
+#| tbl-cap: "Exploratory Data Analysis for Age."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+kids <- dat |>
+  distinct(ID, Condition, Age, HHIncome)
 
-:::{.callout-important title="Definition" icon=false}
-This part is really important or noteworthy.
-:::
+eda_vertical <- kids |>
+  pivot_longer(cols = c(Age, HHIncome), names_to = "Variable", values_to = "Value") |>
+  group_by(Variable, Condition) |>
+  summarize(
+    n                 = sum(!is.na(Value)),
+    Missing           = sum(is.na(Value)),
+    Mean              = mean(Value, na.rm = TRUE),
+    Median            = median(Value, na.rm = TRUE),
+    SD                = sd(Value, na.rm = TRUE),
+    IQR               = IQR(Value, na.rm = TRUE),
+    Skewness          = e1071::skewness(Value, na.rm = TRUE),
+    `Excess Kurtosis` = e1071::kurtosis(Value, na.rm = TRUE),
+    .groups           = "drop"
+  ) |>
+  pivot_longer(
+    cols      = -c(Variable, Condition),
+    names_to  = "Statistic",
+    values_to = "Estimate"
+  ) |>
+  pivot_wider(
+    names_from  = Condition,
+    values_from = Estimate
+  )
 
-# References
-## References{.allowframebreaks .scrollable}
-::: {#refs}
-:::
+eda_vertical |>
+  filter(Variable == "Age") |>
+  dplyr::select(-Variable) |>
+  knitr::kable(digits = 2)
+```
+
+* Skewed, approximately normal (CLT holds) distributions.
+
+<!-- Slide 11 -->
+## Age: t-Test
+* $H_0: \mu_{3House, Age}=\mu_{2House,Age}$.
+* $H_a: \mu_{3House, Age} \neq \mu_{2House,Age}$.
+
+<!-- Slide 12 -->
+## Age: t-Test
+```{r}
+#| label: tbl-agetest
+#| tbl-cap: "t-Test for Age."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+t_age <- t.test(Age ~ Condition, data = kids, alternative = "two.sided", conf.level = 0.95)
+t_age
+t_age$conf.int
+```
+
+* Since, $p=0.1218>0.05$, we do not have enough evidence to reject the null hypothesis.
+
+<!-- Slide 13 -->
+## Income: EDA
+```{r}
+#| label: tbl-income
+#| tbl-cap: "Exploratory Data Analysis for Income."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+eda_vertical |>
+  filter(Variable == "HHIncome") |>
+  dplyr::select(-Variable) |>
+  knitr::kable(digits = 2)
+```
+
+* Skewed*, approximately normal (CLT holds) distributions.
+
+<!-- Slide 14 -->
+## Income: t-Test
+* $H_0: \mu_{3House, Income}=\mu_{2House,Income}$.
+* $H_a: \mu_{3House, Income} \neq \mu_{2House,Income}$.
+
+<!-- Slide 15 -->
+## Income: t-Test
+```{r}
+#| label: tbl-incometest
+#| tbl-cap: "t-Test for Income."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+t_inc <- t.test(HHIncome ~ Condition, data = kids, alternative = "two.sided", conf.level = 0.95)
+t_inc
+t_inc$conf.int
+```
+
+* Since, $p=0.4629>0.05$, we do not have enough evidence to reject the null hypothesis.
+
+<!-- Slide 16 -->
+## Race: EDA
+```{r}
+#| label: tbl-race
+#| tbl-cap: "Exploratory Data Analysis for Race."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+kids2 <- dat |>
+  distinct(ID, Condition, SubRace)
+
+tab <- table(kids2$Condition, kids2$SubRace)
+tab |>
+  addmargins() |>
+  knitr::kable()
+```
+
+<!-- Slide 17 -->
+## Race: EDA
+```{r}
+#| label: tbl-racechisq
+#| tbl-cap: "Expected Counts for Race."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+chisq_check <- chisq.test(tab)
+
+chisq_check$expected |>
+  knitr::kable(digits = 2)
+```
+
+* Some of the expected counts are much less than $5$.
+
+<!-- Slide 18 -->
+## Race: Fisher's Test
+* $H_0:$ Population proportions across all SubRace categories are the same independent of housing condition.
+* $H_a:$ At least one population proportion across all SubRace categories is different independent of housing condition.
+
+<!-- Slide 19 -->
+## Race: Fisher's Test
+```{r}
+#| label: tbl-racetest
+#| tbl-cap: "Fisher's Test for Race."
+#| tbl-width: 8
+#| tbl-height: 4
+#| tbl-align: center
+fisher_res <- fisher.test(tab)
+fisher_res
+```
+
+* Since, $p=0.815>0.05$, we do not have enough evidence to reject the null hypothesis.
+
+<!-- Slide 20 -->
+## Assessing Random Assignment
+* We did not reject the null hypothesis for Age, Income or Race, meaning all three are roughly the same across housing conditions.
+* This is exactly what you would expect from a random assignment.
+
+<!-- Slide 21 -->
+# Regression Analysis
+
+<!-- Slide 22 -->
+## Regression: Why Random Effects?
+* The random effects model does not assume independence. Here, multiple trials are completed for each child so an independence assumption would not hold.
+* The mixed effects model has random slopes that do not make sense in context; only the child themselves should differ, while Condition, Race, Age, etc. should remain fixed.
+
+<!-- Slide 23 -->
+## Regression: Equation
+* Intercept with a coefficient and a random component.
+* Condition, TargetRace and Placement multiplied together to highlight how they affect each other.
+* Location and Age added on for control.
+* Gaussian error term.
+
+## Regression: Potential Problems
+* Multicollineraity
+* Non-constant variance.
+```{r}
+#| label: fig-regression
+#| fig-cap: "Random Intercept Model."
+#| fig-width: 8
+#| fig-height: 4
+#| fig-align: center
+```
+
+## Regression
+```{r}
+#| label: fig-residual
+#| fig-cap: "Residual Plot"
+#| fig-width: 8
+#| fig-height: 4
+#| fig-align: center
+dat.agg <- dat |>
+  group_by(ID, Condition, Age, Location, SubRace, TargetRace) |>
+  dplyr::summarize(n_trials = n(),
+                   Poor     = mean(Placement == "Poor"),
+                   Middle   = mean(Placement == "Middle"),
+                   Rich     = mean(Placement == "Rich"),
+                   .groups  = "drop") |>
+  dplyr::select(-Middle) |>
+  pivot_longer(c(Poor, Rich),
+               values_to = "Proportion",
+               names_to  = "Placement") |>
+  mutate(Placement = factor(Placement, levels = c("Poor", "Rich")))
+mod <- lmer(Proportion ~ Condition * TargetRace * Placement + Location + Age + (1 | ID),
+            data = dat.agg)
+cond.dat <- model.frame(mod) |>
+  mutate(
+    fitted = fitted(mod),
+    std_cr = resid(mod) / sigma(mod)
+  )
+
+p_a <- ggplot(cond.dat, aes(x = fitted, y = std_cr, color = Condition)) +
+  geom_point(shape = 1, alpha = 0.65, size = 2) +
+  geom_hline(yintercept = 0, color = "#CC79A7", linetype = "dashed", linewidth = 0.9) +
+  scale_color_manual(values = c("3-House" = "#0072B2", "2-House" = "#D55E00")) +
+  theme_bw() +
+  labs(
+    title = "A. Standardized Conditional Residuals vs. Fitted",
+    x = "Fitted Values (Predicted Proportion)",
+    y = "Standardized Conditional Residuals",
+    color = "Condition"
+  )
+p_a
+```
+
+## Regression
+```{r}
+#| label: fig-residual2
+#| fig-cap: "QQ Plot"
+#| fig-width: 8
+#| fig-height: 4
+#| fig-align: center
+p_b <- ggplot(cond.dat, aes(sample = std_cr)) +
+  stat_qq(shape = 1, alpha = 0.6, color = "#333333") +
+  stat_qq_line(color = "#CC79A7", linetype = "dashed", linewidth = 0.9) +
+  theme_bw() +
+  labs(
+    title = "B. Conditional Residuals Q-Q Plot",
+    x = "Theoretical Quantiles",
+    y = "Observed Quantiles (Standardized)"
+  )
+
+p_b
+```
+
+<!-- Slide  -->
+# Thank you!
+
+<!-- Slide  -->
+# Explaining Revisions
+
+<!-- Slide  -->
+## Explaining Revisions: Summarizing Data
+* HHIncome is irrelevant to answering the researchers' questions, and was replaced with Condition since that is the main thing being tested.
+* All three variables are categorical. "Correlation" does not apply.
+* Grouped bar charts and relative frequency tables are more precise and visually clearer than pie charts.
+
+<!-- Slide  -->
+## Explaining Revisions: Assess Random Assignment (a)
+* My answer was useless.
+* I chose to do a t-test because every group had a high enough sample size for Central Limit Theorem and the skewness of them all was enough for me to rule out Wilcoxon.
+
+<!-- Slide  -->
+## Explaining Revisions: Assess Random Assignment (b)
+* My answer was useless.
+* I chose to do Fisher's Exact Test because of some low expected counts.
+
+<!-- Slide  -->
+## Explaining Revisions: Regression Analysis (a)
+* The main issue with modeling the initial response is the structural difference between the 2-House condition and the 3-House condition. Implementing the 3-House condition would mean there would be zeroes all along the "middle" for the 2-House condiiton, which would mess with the model.
+
+<!-- Slide  -->
+## Explaining Revisions: Regression Analysis (b)
+* I was right to use a mixed-effects model (though I only needed the random intercept).
+* My justification for why was not very good. See Slide 22 for a revised justification.
+* See Slide 23 for revised equation.
+
+<!-- Slide  -->
+## Explaining Revisions: Regression Analysis (c)
+* The structural error explained in the revision of (a).
+
+<!-- Slide  -->
+## Explaining Revisions: Regression Analysis (d)
+* The potential problems are multicollinearity, non-constant variance, and the lack of data in certain spots.
